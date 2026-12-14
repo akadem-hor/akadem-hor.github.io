@@ -1,0 +1,183 @@
+/* Афишная композиция по референсу «Хоросапиенс».
+   Три стиля: крупные заголовки 400, служебные подписи 600, основной текст 400.
+   Движение — только отклик элементов управления, без появления при прокрутке. */
+:root {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  color: #142333;
+  background: #f7f6f1;
+  --чернила: #142333;
+  --бумага: #f7f6f1;
+  --золото: #c5a059;
+  --бронза: #795923;
+  --вторичный: #505d68;
+  --линия: #d3cfc3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-padding-top: 120px; }
+body { min-width: 320px; font-weight: 400; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .3em; }
+img { display: block; max-width: 100%; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--бронза); outline-offset: 5px; }
+.контейнер { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
+h1, h2 { font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
+h1 { font-size: clamp(48px, 10vw, 128px); }
+h2 { font-size: clamp(40px, 6.3vw, 84px); text-wrap: balance; }
+h3 { font: 600 1rem/1.5 'Montserrat', sans-serif; }
+.подпись { font-size: 1rem; line-height: 1.45; font-weight: 600; color: var(--бронза); }
+.рабочий_текст { max-width: 640px; color: var(--вторичный); }
+.переход { position: absolute; top: -200px; left: 24px; z-index: 30; padding: 12px; background: var(--бумага); }
+.переход:focus { top: 16px; }
+
+/* Компактная шапка остаётся доступной на длинных страницах. */
+.шапка { position: sticky; top: 0; z-index: 20; background: var(--бумага); border-bottom: 1px solid var(--линия); }
+.шапка__содержимое { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; min-height: 92px; }
+.знак { display: flex; align-items: center; gap: 16px; text-decoration: none; font-size: 24px; font-weight: 600; }
+.знак__круг { position: relative; display: block; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; background: var(--чернила); }
+/* Исходный бюст, его маска и посадка сохранены без растяжения. */
+.знак__маска { position: absolute; inset: -8% 0 0; mask-image: linear-gradient(#000 0 0), radial-gradient(circle closest-side at 50% 53.7%, #000 99%, transparent 100%); mask-size: 100% 53.7%, 100% 100%; mask-repeat: no-repeat; }
+.знак__маска img { position: absolute; left: 3.6%; top: 2.5%; width: 79%; height: auto; }
+.навигация { display: flex; align-items: center; gap: 30px; }
+.навигация > a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.навигация > a:hover { color: var(--бронза); }
+a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--бронза); text-decoration-thickness: 2px; }
+.кнопка { display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; min-height: 54px; padding: 12px 24px; border: 1px solid var(--бронза); text-decoration: none; text-align: center; background: transparent; transition: transform 160ms ease, color 160ms ease, border-color 160ms ease; }
+.кнопка:hover { color: var(--бронза); border-color: var(--чернила); transform: translateY(-2px); }
+.кнопка:active { transform: none; }
+.мобильное_меню { display: none; }
+.мобильное_меню summary { min-height: 48px; display: flex; align-items: center; padding-left: 12px; cursor: pointer; list-style: none; }
+.мобильное_меню summary::-webkit-details-marker { display: none; }
+.мобильное_меню[open] { width: 100%; padding-top: 12px; padding-bottom: 16px; }
+.мобильное_меню[open] summary { justify-content: flex-end; }
+.мобильное_меню nav { display: grid; padding-top: 8px; }
+.мобильное_меню nav a { min-height: 48px; display: flex; align-items: center; border-top: 1px solid var(--линия); }
+
+/* Первый экран: единая ось текста и широкий кадр вместо узкого окна сбоку. */
+.обложка { padding-top: 52px; }
+.обложка__содержимое { display: grid; justify-items: start; gap: 22px; }
+.обложка .подпись { display: flex; align-items: center; gap: 16px; }
+.обложка .подпись::before { content: ''; width: 44px; height: 1px; background: var(--золото); }
+.обложка h1 { width: 100%; }
+.обложка h1 span { display: block; }
+.обложка__описание { max-width: 560px; }
+.обложка__действия { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.обложка__действия p { color: var(--вторичный); }
+.обложка .медиа { margin-top: 42px; }
+.медиа { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; min-width: 0; padding: 26px; background: #ebe8de; color: var(--вторичный); border: 1px solid var(--линия); }
+.медиа::after { content: ''; position: absolute; top: 22px; right: 22px; width: 28px; height: 28px; border-top: 1px solid var(--золото); border-right: 1px solid var(--золото); }
+.медиа--обложка { aspect-ratio: 2.6; background: var(--чернила); color: #e3dbc9; border-color: var(--чернила); }
+
+/* Непрерывный светлый фон. Разделы различаются пропорциями, а не заливками. */
+.раздел { padding-block: 112px; }
+.вступление { display: grid; justify-items: start; gap: 24px; max-width: 1120px; margin-bottom: 48px; min-width: 0; }
+.вступление .рабочий_текст { margin-top: 4px; }
+.раздел--знакомство .знакомство { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 88px; }
+.раздел--знакомство .вступление { margin-bottom: 22px; }
+.знакомство__текст { min-width: 0; }
+.медиа--репетиция { aspect-ratio: 2.4; }
+.раздел--знакомство .медиа--репетиция { aspect-ratio: 1.25; }
+.текстовая_ссылка { display: inline-flex; align-items: center; min-height: 48px; }
+.раздел--проекты { padding-top: 0; }
+.медиа--сцена { aspect-ratio: 2.6; margin-bottom: 60px; background: var(--чернила); color: #e3dbc9; border-color: var(--чернила); }
+.проекты { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 56px; }
+.проекты li { display: grid; align-content: start; gap: 16px; min-width: 0; scroll-margin-top: 120px; }
+.проекты li:nth-child(2) { margin-top: 100px; }
+.медиа--проект { aspect-ratio: 1.55; margin-bottom: 6px; }
+.проекты li:nth-child(2) .медиа--проект { aspect-ratio: 1.25; }
+.проекты h3 { font-size: 1rem; }
+.проекты h3 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; }
+.проекты h3 a:hover { color: var(--бронза); }
+.ссылка_на_проекты { margin-top: 44px; }
+body[data-страница='проекты'] .раздел--проекты { padding-top: 80px; }
+.раздел--после_вступления { padding-top: 0; }
+.руководители { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; max-width: 1040px; }
+.руководители li { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.медиа--портрет { aspect-ratio: 4 / 5; margin-bottom: 8px; }
+.руководители li:nth-child(2) { margin-top: 100px; }
+
+/* Условия читаются последовательно и без декоративных карточек. */
+.раздел--вступление { padding-top: 80px; }
+.шаги { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 64px; }
+.шаги li { display: grid; grid-template-rows: auto auto; align-content: start; gap: 24px; padding-top: 22px; border-top: 1px solid var(--линия); min-width: 0; }
+.шаги__номер { font-size: 44px; line-height: 1; letter-spacing: -.05em; color: var(--бронза); }
+.шаги h3 { margin-bottom: 14px; }
+#репетиции { padding-top: 0; }
+.условия { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; }
+.расписание, .цены { display: grid; gap: 14px; }
+.расписание > div, .цены > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-block: 14px; border-bottom: 1px solid var(--линия); }
+.расписание dd, .цены dd { white-space: nowrap; }
+.адрес { max-width: 460px; margin-top: 28px; }
+.адрес + .текстовая_ссылка { margin-top: 12px; }
+.приглашение { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--линия); display: grid; justify-items: start; gap: 24px; }
+.приглашение p { max-width: 620px; }
+.раздел--вопросы { padding-top: 0; }
+.вопросы { max-width: 1040px; }
+.вопросы details { border-top: 1px solid var(--линия); }
+.вопросы details:last-child { border-bottom: 1px solid var(--линия); }
+.вопросы summary { padding-block: 26px; cursor: pointer; }
+.вопросы details p { padding-bottom: 26px; }
+.приглашение_внизу { padding-top: 0; }
+.приглашение_внизу .контейнер { padding-top: 64px; border-top: 1px solid var(--линия); }
+.приглашение_внизу h2 { max-width: 11em; }
+.приглашение_внизу .вступление { margin-bottom: 32px; }
+.приглашение_внизу .вступление > p { max-width: 580px; }
+.подвал { padding-block: 40px; background: var(--чернила); color: var(--бумага); }
+.подвал__содержимое, .подвал__ссылки { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.подвал a { display: inline-flex; align-items: center; min-height: 44px; }
+.подвал a:focus-visible { outline-color: var(--золото); }
+
+@media (max-width: 1000px) {
+  .контейнер { width: calc(100% - 64px); }
+  .навигация { display: none; }
+  .мобильное_меню { display: block; }
+  .раздел--знакомство .знакомство { gap: 40px; }
+  .проекты, .руководители, .шаги { gap: 32px; }
+  .условия { gap: 48px; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 100px; }
+  .контейнер { width: calc(100% - 40px); }
+  h1 { font-size: clamp(32px, 8.8vw, 62px); line-height: 1.06; letter-spacing: -.05em; }
+  h2 { font-size: clamp(34px, 8.8vw, 54px); line-height: 1.1; }
+  .шапка__содержимое { min-height: 84px; flex-wrap: wrap; gap: 0; padding-block: 16px; }
+  .знак { font-size: 22px; gap: 12px; }
+  .навигация { display: none; }
+  .мобильное_меню { display: block; }
+  .обложка { padding-top: 32px; }
+  .обложка h1 { font-size: clamp(32px, 10.5vw, 62px); }
+  .обложка__содержимое { gap: 20px; }
+  .обложка__действия { display: grid; justify-items: start; gap: 12px; }
+  .обложка .медиа { margin-top: 32px; }
+  .медиа { padding: 20px; }
+  .медиа::after { top: 18px; right: 18px; width: 20px; height: 20px; }
+  .медиа--обложка, .медиа--сцена { aspect-ratio: 4 / 3; }
+  .раздел { padding-block: 72px; }
+  .вступление { gap: 20px; margin-bottom: 32px; }
+  .раздел--знакомство .знакомство { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .раздел--знакомство .медиа--репетиция, .медиа--репетиция { aspect-ratio: 4 / 3; }
+  .раздел--знакомство .вступление { margin-bottom: 16px; }
+  .раздел--проекты, .раздел--после_вступления, .раздел--вопросы, .приглашение_внизу { padding-top: 0; }
+  body[data-страница='проекты'] .раздел--проекты, .раздел--вступление { padding-top: 48px; }
+  .проекты, .руководители, .шаги { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .проекты li:nth-child(2), .руководители li:nth-child(2) { margin-top: 0; }
+  .медиа--проект, .проекты li:nth-child(2) .медиа--проект { aspect-ratio: 4 / 3; }
+  .медиа--сцена { margin-bottom: 40px; }
+  .шаги { margin-top: 40px; gap: 28px; }
+  .шаги li { grid-template-columns: 32px minmax(0, 1fr); gap: 18px; padding-top: 22px; }
+  .шаги__номер { font-size: 24px; line-height: 1.4; }
+  .условия { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .приглашение { gap: 24px; margin-top: 36px; padding-top: 28px; }
+  .приглашение_внизу .контейнер { padding-top: 40px; }
+  .подвал__содержимое, .подвал__ссылки { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .кнопка { transition: none; }
+  .кнопка:hover { transform: none; }
+}
+@media (max-width: 359px) {
+  .обложка h1 { font-size: 32px; }
+}

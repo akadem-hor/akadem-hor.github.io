@@ -9,6 +9,7 @@ import '@fontsource/montserrat/cyrillic-600.css'
 import '@fontsource/montserrat/latin-400.css'
 import '@fontsource/montserrat/latin-600.css'
 import '@fontsource/montserrat/latin-ext-400.css'
+import '../styles/ПробаСайта.css'
 import содержание from '../content.json'
 
 interface Props {
@@ -58,28 +59,35 @@ const атрибутыСсылки = внешняяСсылка ? { target: '_bl
 
     <main id="содержание">
       {главная && <section class="обложка" id="начало" aria-labelledby="главный_заголовок">
-        <div class="обложка__место" aria-hidden="true"><span>{шаблон.первый_экран.место_для_фото}</span></div>
-        <div class="контейнер обложка__содержимое">
-          <p class="подпись">{шаблон.первый_экран.надпись}</p>
-          <h1 id="главный_заголовок">{шаблон.первый_экран.заголовок.map(строка => <span>{строка}</span>)}</h1>
-          <p class="обложка__описание">{шаблон.первый_экран.описание}</p>
-          <a class="кнопка" href="/proba/rehearsals/">{шаблон.первый_экран.кнопка}</a>
-          <p class="обложка__примечание">{шаблон.первый_экран.примечание}</p>
-        </div>
-      </section>}
-
-      {(главная || страница === 'о_хоре') && шаблон.о_хоре.заголовок && <section class="раздел" id="о_хоре" aria-labelledby="заголовок_о_хоре">
         <div class="контейнер">
-          <div class="вступление">
-            <p class="подпись">{шаблон.о_хоре.подпись}</p>
-            {главная ? <h2 id="заголовок_о_хоре">{шаблон.о_хоре.заголовок}</h2> : <h1 id="заголовок_о_хоре">{шаблон.о_хоре.заголовок}</h1>}
-            {шаблон.о_хоре.описание && <p class="рабочий_текст">{шаблон.о_хоре.описание}</p>}
+          <div class="обложка__содержимое">
+            <p class="подпись">{шаблон.первый_экран.надпись}</p>
+            <h1 id="главный_заголовок">{шаблон.первый_экран.заголовок.map(строка => <span>{строка}</span>)}</h1>
+            <p class="обложка__описание">{шаблон.первый_экран.описание}</p>
+            <div class="обложка__действия">
+              <a class="кнопка" href="/proba/rehearsals/">{шаблон.первый_экран.кнопка}</a>
+              <p>{шаблон.первый_экран.примечание}</p>
+            </div>
           </div>
-          {главная ? <a class="кнопка" href="/proba/about/">{шаблон.о_хоре.кнопка}</a> : <figure class="медиа медиа--репетиция"><figcaption>{шаблон.о_хоре.место_для_фото}</figcaption></figure>}
+          <figure class="медиа медиа--обложка"><figcaption>{шаблон.первый_экран.место_для_фото}</figcaption></figure>
         </div>
       </section>}
 
-      {(главная || страница === 'проекты') && шаблон.музыка.заголовок && <section class="раздел раздел--тёмный" id="музыка" aria-labelledby="заголовок_музыки">
+      {(главная || страница === 'о_хоре') && шаблон.о_хоре.заголовок && <section class:list={['раздел', главная && 'раздел--знакомство']} id="о_хоре" aria-labelledby="заголовок_о_хоре">
+        <div class="контейнер знакомство">
+          <div class="знакомство__текст">
+            <div class="вступление">
+              <p class="подпись">{шаблон.о_хоре.подпись}</p>
+              {главная ? <h2 id="заголовок_о_хоре">{шаблон.о_хоре.заголовок}</h2> : <h1 id="заголовок_о_хоре">{шаблон.о_хоре.заголовок}</h1>}
+              {шаблон.о_хоре.описание && <p class="рабочий_текст">{шаблон.о_хоре.описание}</p>}
+            </div>
+            {главная && <a class="текстовая_ссылка" href="/proba/about/">{шаблон.о_хоре.кнопка}</a>}
+          </div>
+          <figure class="медиа медиа--репетиция"><figcaption>{шаблон.о_хоре.место_для_фото}</figcaption></figure>
+        </div>
+      </section>}
+
+      {(главная || страница === 'проекты') && шаблон.музыка.заголовок && <section class="раздел раздел--проекты" id="музыка" aria-labelledby="заголовок_музыки">
         <div class="контейнер">
           <div class="вступление">
             <p class="подпись">{шаблон.музыка.подпись}</p>
@@ -88,7 +96,11 @@ const атрибутыСсылки = внешняяСсылка ? { target: '_bl
           </div>
           {!главная && <figure class="медиа медиа--сцена"><figcaption>{шаблон.музыка.место_для_видео}</figcaption></figure>}
           {шаблон.музыка.проекты.length > 0 && <ul class="проекты">
-            {шаблон.музыка.проекты.map(проект => <li><h3>{проект.название}</h3><p class="рабочий_текст">{проект.описание}</p></li>)}
+            {шаблон.музыка.проекты.map((проект, номер) => <li id={`проект-${номер + 1}`}>
+              <figure class="медиа медиа--проект"><figcaption>{проект.место_для_фото}</figcaption></figure>
+              <h3>{главная ? <a href={`/proba/projects/#проект-${номер + 1}`}>{проект.название}</a> : проект.название}</h3>
+              <p class="рабочий_текст">{проект.описание}</p>
+            </li>)}
           </ul>}
           {главная && <a class="кнопка ссылка_на_проекты" href="/proba/projects/">{шаблон.музыка.кнопка}</a>}
         </div>
@@ -110,7 +122,7 @@ const атрибутыСсылки = внешняяСсылка ? { target: '_bl
         </div>
       </section>}
 
-      {страница === 'репетиции' && шаблон.присоединиться.шаги.length > 0 && <section class="раздел раздел--светлый" id="присоединиться" aria-labelledby="заголовок_вступления">
+      {страница === 'репетиции' && шаблон.присоединиться.шаги.length > 0 && <section class="раздел раздел--вступление" id="присоединиться" aria-labelledby="заголовок_вступления">
         <div class="контейнер">
           <div class="вступление">
             <p class="подпись">{шаблон.присоединиться.подпись}</p>
@@ -180,129 +192,3 @@ const атрибутыСсылки = внешняяСсылка ? { target: '_bl
     </script>
   </body>
 </html>
-
-<style is:global>
-  :root { font-family: 'Montserrat', sans-serif; font-size: 18px; color: #142333; background: #f4f1e9; --чернила: #142333; --бумага: #f4f1e9; --золото: #c5a059; --бронза: #795923; --вторичный: #505d68; --линия: #c9c6bc; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  html { scroll-padding-top: 24px; }
-  body { min-width: 320px; font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  a { color: inherit; text-underline-offset: .25em; }
-  img { display: block; max-width: 100%; }
-  button, summary, a { -webkit-tap-highlight-color: transparent; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--бронза); outline-offset: 5px; }
-  .контейнер { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
-  h1, h2 { font-weight: 400; line-height: 1.08; letter-spacing: -.045em; }
-  h1 { font-size: clamp(44px, 5.8vw, 80px); }
-  h2 { font-size: clamp(32px, 4vw, 52px); text-wrap: balance; }
-  h3 { font: 600 1rem/1.5 'Montserrat', sans-serif; }
-  .подпись { font-size: 1rem; line-height: 1.45; font-weight: 600; color: var(--бронза); }
-  .рабочий_текст { max-width: 680px; color: var(--вторичный); }
-  .переход { position: absolute; top: -200px; left: 24px; z-index: 20; padding: 12px; background: var(--бумага); }
-  .переход:focus { top: 16px; }
-  .шапка { border-bottom: 1px solid var(--линия); }
-  .шапка__содержимое { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 100px; }
-  .знак { display: flex; align-items: center; gap: 16px; text-decoration: none; font-size: 24px; font-weight: 600; }
-  .знак__круг { position: relative; display: block; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; background: var(--чернила); }
-  /* Сохраняем исходную посадку бюста: небольшая макушка над кругом, плечи внутри. */
-  .знак__маска { position: absolute; inset: -8% 0 0; mask-image: linear-gradient(#000 0 0), radial-gradient(circle closest-side at 50% 53.7%, #000 99%, transparent 100%); mask-size: 100% 53.7%, 100% 100%; mask-repeat: no-repeat; }
-  .знак__маска img { position: absolute; left: 3.6%; top: 2.5%; width: 79%; height: auto; }
-  .навигация { display: flex; align-items: center; gap: 28px; }
-  .навигация > a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
-  .навигация > a:hover { text-decoration: underline; }
-  a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--бронза); text-decoration-thickness: 2px; }
-  .кнопка { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 52px; padding: 12px 24px; border: 1px solid var(--бронза); text-decoration: none; text-align: center; background: transparent; }
-  .кнопка:hover { text-decoration: underline; }
-  .мобильное_меню { display: none; }
-  .обложка { position: relative; isolation: isolate; overflow: hidden; background: var(--чернила); color: var(--бумага); }
-  .обложка__содержимое { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 640px; padding-block: 70px 60px; }
-  .обложка .подпись { margin-bottom: 30px; color: var(--золото); }
-  .обложка h1 { max-width: 740px; }
-  .обложка h1 span { display: block; }
-  .обложка__описание { max-width: 440px; margin-top: 28px; }
-  .обложка .кнопка { margin-top: 34px; border-color: var(--золото); }
-  .обложка__примечание { margin-top: 14px; }
-  .обложка__место { position: absolute; z-index: -1; inset: 30px 30px 30px 54%; display: grid; place-items: end center; border: 1px solid #53606a; padding: 24px; color: #c1c7cb; }
-  .раздел { padding-block: 104px; }
-  .раздел h1 { font-size: clamp(38px, 5vw, 64px); }
-  .раздел--после_вступления { padding-top: 0; }
-  .вступление { display: grid; justify-items: start; gap: 20px; max-width: 780px; margin-bottom: 44px; }
-  .вступление .подпись { margin-bottom: 2px; }
-  .медиа { display: grid; place-items: center; padding: 24px; background: #e6e2d8; color: var(--вторичный); border: 1px solid var(--линия); text-align: center; }
-  .медиа--репетиция { aspect-ratio: 2.4; }
-  .раздел--тёмный { color: var(--бумага); background: var(--чернила); }
-  .раздел--тёмный .подпись { color: var(--золото); }
-  .раздел--тёмный .рабочий_текст { color: #c9cfd2; }
-  .медиа--сцена { aspect-ratio: 2.4; background: transparent; border-color: #53606a; color: #c9cfd2; }
-  .проекты { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
-  .ссылка_на_проекты { margin-top: 36px; border-color: var(--золото); }
-  .проекты li, .руководители li { display: grid; align-content: start; gap: 12px; min-width: 0; }
-  .руководители { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .медиа--портрет { aspect-ratio: 1.4; margin-bottom: 10px; }
-  .раздел--светлый { background: #eae5da; }
-  .шаги { display: grid; }
-  .шаги li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 28px; padding-block: 28px; border-top: 1px solid #bcb8ae; }
-  .шаги li:last-child { padding-bottom: 0; }
-  .шаги__номер { color: var(--бронза); }
-  .шаги h3 { margin-bottom: 8px; }
-  .условия { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
-  .расписание, .цены { display: grid; gap: 14px; }
-  .расписание > div, .цены > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-block: 12px; border-bottom: 1px solid var(--линия); }
-  .расписание dd, .цены dd { white-space: nowrap; }
-  .адрес { max-width: 460px; margin-top: 24px; }
-  .текстовая_ссылка { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; }
-  .приглашение { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--линия); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-  .приглашение p { max-width: 540px; }
-  .приглашение .кнопка { flex-shrink: 0; }
-  .раздел--вопросы { padding-top: 0; }
-  .приглашение_внизу .вступление { max-width: 660px; margin-bottom: 30px; }
-  .вопросы details { border-top: 1px solid var(--линия); }
-  .вопросы details:last-child { border-bottom: 1px solid var(--линия); }
-  .вопросы summary { padding-block: 22px; cursor: pointer; }
-  .вопросы details p { padding-bottom: 24px; }
-  .подвал { padding-block: 36px; background: var(--чернила); color: var(--бумага); }
-  .подвал__содержимое, .подвал__ссылки { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
-  .подвал a { display: inline-flex; align-items: center; min-height: 44px; }
-  @media (max-width: 900px) {
-    .контейнер { width: calc(100% - 64px); }
-    .навигация { gap: 20px; }
-    .навигация .кнопка { display: none; }
-    .условия { gap: 40px; }
-    .обложка__место { left: 66%; }
-  }
-  @media (max-width: 650px) {
-    .контейнер { width: calc(100% - 40px); }
-    .шапка__содержимое { min-height: 86px; flex-wrap: wrap; gap: 0; padding-block: 16px; }
-    .знак { font-size: 22px; gap: 12px; }
-    .навигация { display: none; }
-    .мобильное_меню { display: block; }
-    .мобильное_меню summary { min-height: 48px; display: flex; align-items: center; padding-left: 12px; cursor: pointer; list-style: none; }
-    .мобильное_меню summary::-webkit-details-marker { display: none; }
-    .мобильное_меню[open] { width: 100%; padding-top: 12px; }
-    .мобильное_меню[open] summary { justify-content: flex-end; }
-    .мобильное_меню nav { display: grid; padding-top: 8px; }
-    .мобильное_меню nav a { min-height: 48px; display: flex; align-items: center; border-top: 1px solid var(--линия); }
-    .обложка__содержимое { min-height: 670px; padding-block: 40px 32px; }
-    .обложка .подпись { margin-bottom: 24px; }
-    .обложка h1 { font-size: clamp(36px, 8.7vw, 54px); max-width: 100%; }
-    .обложка__описание { margin-top: 24px; }
-    .обложка__место { inset: auto 20px 34px; min-height: 160px; place-items: center; padding: 20px; }
-    .обложка .кнопка { margin-top: 28px; }
-    .обложка__примечание { margin-bottom: 190px; }
-    .раздел { padding-block: 64px; }
-    .раздел h1 { font-size: clamp(32px, 8.4vw, 48px); }
-    .раздел--после_вступления { padding-top: 0; }
-    .вступление { gap: 18px; margin-bottom: 32px; }
-    .медиа--репетиция, .медиа--сцена { aspect-ratio: 4 / 3; }
-    .проекты, .руководители { gap: 32px; grid-template-columns: 1fr; }
-    .медиа--портрет { aspect-ratio: 1.3; }
-    .шаги li { grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding-block: 24px; }
-    .условия { grid-template-columns: 1fr; gap: 32px; }
-    .приглашение { display: grid; gap: 24px; margin-top: 36px; padding-top: 28px; }
-    .приглашение .кнопка { max-width: 100%; }
-    .раздел--вопросы { padding-top: 0; }
-    .подвал__содержимое, .подвал__ссылки { align-items: flex-start; flex-direction: column; gap: 12px; }
-  }
-</style>
