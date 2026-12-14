@@ -1,6 +1,6 @@
 /* Афишная композиция по референсу «Хоросапиенс».
    Три стиля: крупные заголовки 400, служебные подписи 600, основной текст 400.
-   Движение — только отклик элементов управления, без появления при прокрутке. */
+   Движущаяся строка возвращена по просьбе пользователя; без появления блоков при прокрутке. */
 :root {
   font-family: 'Montserrat', sans-serif;
   font-size: 18px;
@@ -32,6 +32,7 @@ h3 { font: 600 1rem/1.5 'Montserrat', sans-serif; }
 .рабочий_текст { max-width: 640px; color: var(--вторичный); }
 .переход { position: absolute; top: -200px; left: 24px; z-index: 30; padding: 12px; background: var(--бумага); }
 .переход:focus { top: 16px; }
+.скрыто { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Компактная шапка остаётся доступной на длинных страницах. */
 .шапка { position: sticky; top: 0; z-index: 20; background: var(--бумага); border-bottom: 1px solid var(--линия); }
@@ -45,7 +46,7 @@ h3 { font: 600 1rem/1.5 'Montserrat', sans-serif; }
 .навигация > a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
 .навигация > a:hover { color: var(--бронза); }
 a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--бронза); text-decoration-thickness: 2px; }
-.кнопка { display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; min-height: 54px; padding: 12px 24px; border: 1px solid var(--бронза); text-decoration: none; text-align: center; background: transparent; transition: transform 160ms ease, color 160ms ease, border-color 160ms ease; }
+.кнопка { display: inline-flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; min-height: 56px; padding: 13px 28px; border: 1.5px solid var(--золото); border-radius: 999px; font-weight: 600; text-decoration: none; text-align: center; background: transparent; transition: transform 160ms ease, color 160ms ease, border-color 160ms ease; }
 .кнопка:hover { color: var(--бронза); border-color: var(--чернила); transform: translateY(-2px); }
 .кнопка:active { transform: none; }
 .мобильное_меню { display: none; }
@@ -70,6 +71,23 @@ a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(
 .медиа { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; min-width: 0; padding: 26px; background: #ebe8de; color: var(--вторичный); border: 1px solid var(--линия); }
 .медиа::after { content: ''; position: absolute; top: 22px; right: 22px; width: 28px; height: 28px; border-top: 1px solid var(--золото); border-right: 1px solid var(--золото); }
 .медиа--обложка { aspect-ratio: 2.6; background: var(--чернила); color: #e3dbc9; border-color: var(--чернила); }
+.медиа.медиа--с_фото { display: block; padding: 0; border: 0; background: transparent; color: var(--вторичный); aspect-ratio: auto; }
+.медиа--с_фото::after { display: none; }
+.медиа--с_фото img { width: 100%; height: auto; object-fit: cover; border-radius: 14px; }
+.медиа--с_фото figcaption { margin-top: 12px; }
+.медиа--обложка.медиа--с_фото img { aspect-ratio: 2.4; object-position: 50% 52%; }
+
+/* Золото на чернильном фоне сохраняет стиль и хорошо читается в движении. */
+.строка { display: flex; align-items: center; gap: 16px; margin-top: 42px; padding: 12px 24px; background: var(--чернила); color: var(--золото); }
+.строка__окно { overflow: hidden; flex: 1; min-width: 0; }
+.строка__лента { display: flex; width: max-content; animation: движение_строки 38s linear infinite; }
+.строка__повтор { display: flex; flex-shrink: 0; }
+.строка__пункт { display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; font-weight: 600; }
+.строка__пункт::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-inline: 32px; }
+.строка__пауза { flex-shrink: 0; min-height: 44px; padding: 8px 18px; border: 1px solid currentColor; border-radius: 999px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.строка__пауза:focus-visible { outline: 3px solid var(--золото); outline-offset: 4px; }
+.строка[data-пауза='true'] .строка__лента { animation-play-state: paused; }
+@keyframes движение_строки { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Непрерывный светлый фон. Разделы различаются пропорциями, а не заливками. */
 .раздел { padding-block: 112px; }
@@ -80,14 +98,21 @@ a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(
 .знакомство__текст { min-width: 0; }
 .медиа--репетиция { aspect-ratio: 2.4; }
 .раздел--знакомство .медиа--репетиция { aspect-ratio: 1.25; }
+.медиа--репетиция.медиа--с_фото, .раздел--знакомство .медиа--репетиция.медиа--с_фото { aspect-ratio: auto; }
+.медиа--репетиция.медиа--с_фото img { aspect-ratio: 960 / 590; }
 .текстовая_ссылка { display: inline-flex; align-items: center; min-height: 48px; }
 .раздел--проекты { padding-top: 0; }
 .медиа--сцена { aspect-ratio: 2.6; margin-bottom: 60px; background: var(--чернила); color: #e3dbc9; border-color: var(--чернила); }
+.медиа--сцена.медиа--с_фото { aspect-ratio: auto; background: transparent; color: var(--вторичный); }
+.медиа--сцена.медиа--с_фото img { aspect-ratio: 1280 / 543; }
 .проекты { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 56px; }
 .проекты li { display: grid; align-content: start; gap: 16px; min-width: 0; scroll-margin-top: 120px; }
 .проекты li:nth-child(2) { margin-top: 100px; }
 .медиа--проект { aspect-ratio: 1.55; margin-bottom: 6px; }
 .проекты li:nth-child(2) .медиа--проект { aspect-ratio: 1.25; }
+.медиа--проект.медиа--с_фото, .проекты li:nth-child(2) .медиа--проект.медиа--с_фото { aspect-ratio: auto; }
+.медиа--проект.медиа--с_фото img { aspect-ratio: 1.55; }
+.проекты li:nth-child(2) .медиа--проект.медиа--с_фото img { aspect-ratio: 1.25; }
 .проекты h3 { font-size: 1rem; }
 .проекты h3 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; }
 .проекты h3 a:hover { color: var(--бронза); }
@@ -97,6 +122,8 @@ body[data-страница='проекты'] .раздел--проекты { pad
 .руководители { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; max-width: 1040px; }
 .руководители li { display: grid; align-content: start; gap: 16px; min-width: 0; }
 .медиа--портрет { aspect-ratio: 4 / 5; margin-bottom: 8px; }
+.медиа--портрет.медиа--с_фото { aspect-ratio: auto; }
+.медиа--портрет.медиа--с_фото img { aspect-ratio: 4 / 5; object-position: 50% 25%; }
 .руководители li:nth-child(2) { margin-top: 100px; }
 
 /* Условия читаются последовательно и без декоративных карточек. */
@@ -155,16 +182,23 @@ body[data-страница='проекты'] .раздел--проекты { pad
   .медиа { padding: 20px; }
   .медиа::after { top: 18px; right: 18px; width: 20px; height: 20px; }
   .медиа--обложка, .медиа--сцена { aspect-ratio: 4 / 3; }
+  .медиа--обложка.медиа--с_фото, .медиа--сцена.медиа--с_фото { aspect-ratio: auto; }
+  .медиа--обложка.медиа--с_фото img { aspect-ratio: 4 / 3; }
+  .строка { gap: 12px; margin-top: 32px; padding-inline: 20px; }
+  .строка__пункт::after { margin-inline: 22px; }
   .раздел { padding-block: 72px; }
   .вступление { gap: 20px; margin-bottom: 32px; }
   .раздел--знакомство .знакомство { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .раздел--знакомство .медиа--репетиция, .медиа--репетиция { aspect-ratio: 4 / 3; }
+  .раздел--знакомство .медиа--репетиция.медиа--с_фото { aspect-ratio: auto; }
   .раздел--знакомство .вступление { margin-bottom: 16px; }
   .раздел--проекты, .раздел--после_вступления, .раздел--вопросы, .приглашение_внизу { padding-top: 0; }
   body[data-страница='проекты'] .раздел--проекты, .раздел--вступление { padding-top: 48px; }
   .проекты, .руководители, .шаги { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .проекты li:nth-child(2), .руководители li:nth-child(2) { margin-top: 0; }
   .медиа--проект, .проекты li:nth-child(2) .медиа--проект { aspect-ratio: 4 / 3; }
+  .медиа--проект.медиа--с_фото, .проекты li:nth-child(2) .медиа--проект.медиа--с_фото { aspect-ratio: auto; }
+  .медиа--проект.медиа--с_фото img, .проекты li:nth-child(2) .медиа--проект.медиа--с_фото img { aspect-ratio: 4 / 3; }
   .медиа--сцена { margin-bottom: 40px; }
   .шаги { margin-top: 40px; gap: 28px; }
   .шаги li { grid-template-columns: 32px minmax(0, 1fr); gap: 18px; padding-top: 22px; }
@@ -177,6 +211,12 @@ body[data-страница='проекты'] .раздел--проекты { pad
 @media (prefers-reduced-motion: reduce) {
   .кнопка { transition: none; }
   .кнопка:hover { transform: none; }
+  .строка__лента { display: block; animation: none; width: 100%; }
+  .строка__повтор { width: 100%; min-width: 0; flex-shrink: 1; flex-wrap: wrap; gap: 12px 24px; }
+  .строка__пункт { max-width: 100%; white-space: normal; flex-shrink: 1; }
+  .строка__пункт::after { display: none; }
+  .строка__повтор + .строка__повтор, .строка__пауза { display: none; }
+  .строка__окно { overflow: visible; }
 }
 @media (max-width: 359px) {
   .обложка h1 { font-size: 32px; }
